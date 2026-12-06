@@ -1,0 +1,485 @@
+
+/* =========================================
+   LIVING PORTRAIT
+   A FACE MADE OF LIGHT
+   PAGE 02 - VISUAL DESIGN
+========================================= */
+
+
+/* ---------- GLOBAL SETTINGS ---------- */
+
+:root {
+    --background: #050509;
+    --surface: #0d0d16;
+    --surface-light: #151522;
+
+    --text: #f4f0ff;
+    --muted: #77758b;
+
+    --accent: #bd8cff;
+    --accent-glow: rgba(189, 140, 255, 0.35);
+
+    --border: rgba(255, 255, 255, 0.09);
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(100, 55, 150, 0.12),
+            transparent 45%
+        ),
+        var(--background);
+
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+
+button {
+    font: inherit;
+}
+
+
+/* ---------- MAIN APP ---------- */
+
+.app {
+    width: 100%;
+    max-width: 1500px;
+    margin: auto;
+    padding: 28px 5%;
+}
+
+
+/* ---------- HEADER ---------- */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+
+.brand-icon {
+    font-size: 32px;
+    color: var(--accent);
+    text-shadow: 0 0 20px var(--accent-glow);
+}
+
+
+.brand h1 {
+    font-size: 19px;
+    letter-spacing: 1px;
+}
+
+
+.brand p {
+    margin-top: 5px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--muted);
+}
+
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #77758b;
+}
+
+
+/* ---------- MAIN EXPERIENCE ---------- */
+
+.experience {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 25px;
+
+    margin-top: 35px;
+}
+
+
+.portrait-section,
+.camera-section {
+    min-width: 0;
+}
+
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-bottom: 13px;
+
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+
+/* ---------- PORTRAIT CANVAS ---------- */
+
+.portrait-container {
+    position: relative;
+    width: 100%;
+    height: 560px;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #11101d 0%,
+            #080810 55%,
+            #030305 100%
+        );
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+
+#portraitCanvas {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+}
+
+
+.canvas-message {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    pointer-events: none;
+}
+
+
+.message-symbol {
+    font-size: 40px;
+    color: var(--accent);
+    margin-bottom: 18px;
+
+    text-shadow: 0 0 25px var(--accent-glow);
+}
+
+
+.canvas-message h2 {
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+
+.canvas-message p {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+.portrait-footer {
+    display: flex;
+    justify-content: space-between;
+
+    margin-top: 13px;
+
+    font-size: 9px;
+    letter-spacing: 1.3px;
+    color: var(--muted);
+}
+
+
+/* ---------- CAMERA PANEL ---------- */
+
+.camera-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+
+    overflow: hidden;
+
+    background: #101019;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+
+#cameraFeed {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    transform: scaleX(-1);
+
+    display: none;
+}
+
+
+.camera-placeholder {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+
+    color: var(--muted);
+}
+
+
+.camera-placeholder span {
+    font-size: 35px;
+    color: var(--accent);
+}
+
+
+.camera-placeholder p {
+    font-size: 11px;
+}
+
+
+.camera-label {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+
+    padding: 7px 10px;
+
+    background: rgba(0, 0, 0, 0.65);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+
+.camera-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+
+    margin-top: 17px;
+
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+
+/* ---------- CONTROLS ---------- */
+
+.controls {
+    margin-top: 35px;
+    padding: 22px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+
+.control-heading {
+    display: flex;
+    justify-content: space-between;
+
+    margin-bottom: 18px;
+
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+
+.button-group button {
+    padding: 12px 19px;
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    background: var(--surface-light);
+    color: var(--text);
+
+    font-size: 11px;
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+
+.button-group button:hover:not(:disabled) {
+    border-color: var(--accent);
+    box-shadow: 0 0 18px var(--accent-glow);
+    transform: translateY(-2px);
+}
+
+
+.button-group button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+.button-group .primary-button {
+    background: var(--accent);
+    color: #140b20;
+    border-color: transparent;
+    font-weight: bold;
+}
+
+
+/* ---------- FOOTER ---------- */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-top: 35px;
+    padding: 18px 0;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1.2px;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+   MOBILE + TABLET
+========================================= */
+
+@media (max-width: 800px) {
+
+    .app {
+        padding: 20px 4%;
+    }
+
+    .experience {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .portrait-container {
+        height: min(115vw, 520px);
+    }
+
+    .camera-section {
+        width: 100%;
+    }
+
+    .camera-container {
+        max-width: 320px;
+        aspect-ratio: 4 / 3;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .topbar {
+        align-items: flex-start;
+    }
+
+    .brand h1 {
+        font-size: 16px;
+    }
+
+    .brand-icon {
+        font-size: 26px;
+    }
+
+    .status {
+        font-size: 8px;
+    }
+
+    .section-heading {
+        font-size: 8px;
+    }
+
+    .portrait-container {
+        height: 105vw;
+        min-height: 300px;
+        max-height: 450px;
+    }
+
+    .canvas-message h2 {
+        font-size: 18px;
+    }
+
+    .controls {
+        padding: 16px;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .button-group button {
+        width: 100%;
+        padding: 14px;
+    }
+
+    footer {
+        flex-direction: column;
+        line-height: 1.7;
+        font-size: 8px;
+    }
+
+}
