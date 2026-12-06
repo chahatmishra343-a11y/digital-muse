@@ -26,11 +26,13 @@ const FACE_MODEL_URL =
 
 let visionTasksPromise = null;
 
+let initPromise = null;
+
+let initGeneration = 0;
+
 let faceLandmarker = null;
 
 let trackingActive = false;
-
-let isInitializing = false;
 
 let lastVideoTime = -1;
 
@@ -87,8 +89,7 @@ async function createFaceLandmarkerWithFallback(vision) {
             ...detectorOptions
         });
 
-        activeDelegate = "GPU";
-        return landmarker;
+        return { landmarker, delegate: "GPU" };
 
     } catch (gpuError) {
 
@@ -105,8 +106,7 @@ async function createFaceLandmarkerWithFallback(vision) {
             ...detectorOptions
         });
 
-        activeDelegate = "CPU";
-        return landmarker;
+        return { landmarker, delegate: "CPU" };
 
     }
 
@@ -122,13 +122,13 @@ export async function initializeFaceTracking(
     callback = null
 ) {
 
-    if (isInitializing) {
-        console.warn("Face tracking initialization already in progress.");
-        return false;
-    }
-
     trackingCallback = typeof callback === "function" ? callback : null;
     lastVideoTime = -1;
+
+    // Share in-flight initialization if already loading
+    if (initPromise) {
+        return initPromise;
+    }
 
     // Reuse existing detector if already loaded
     if (faceLandmarker) {
@@ -137,40 +137,66 @@ export async function initializeFaceTracking(
         return true;
     }
 
-    isInitializing = true;
+    const currentGen = ++initGeneration;
 
-    try {
+    initPromise = (async () => {
 
-        const vision = await getVisionTasks();
+        try {
 
-        faceLandmarker = await createFaceLandmarkerWithFallback(vision);
+            const vision = await getVisionTasks();
 
-        trackingActive = true;
+            // Abort if stopFaceTracking() was called while WASM was loading
+            if (currentGen !== initGeneration) {
+                return false;
+            }
 
-        console.log(
-            `Face tracking initialized using ${activeDelegate} delegate.`
-        );
+            const { landmarker, delegate } =
+                await createFaceLandmarkerWithFallback(vision);
 
-        return true;
+            // Clean up immediately if stopped while model was loading
+            if (currentGen !== initGeneration) {
+                try {
+                    landmarker.close();
+                } catch (e) {
+                    console.warn("Error closing cancelled FaceLandmarker:", e);
+                }
+                return false;
+            }
 
-    } catch (error) {
+            faceLandmarker = landmarker;
+            activeDelegate = delegate;
+            trackingActive = true;
 
-        trackingActive = false;
-        faceLandmarker = null;
-        activeDelegate = null;
+            console.log(
+                `Face tracking initialized using ${activeDelegate} delegate.`
+            );
 
-        console.error(
-            "Face tracking initialization failed:",
-            error
-        );
+            return true;
 
-        throw error;
+        } catch (error) {
 
-    } finally {
+            if (currentGen === initGeneration) {
+                trackingActive = false;
+                faceLandmarker = null;
+                activeDelegate = null;
+            }
 
-        isInitializing = false;
+            console.error(
+                "Face tracking initialization failed:",
+                error
+            );
 
-    }
+            throw error;
+
+        } finally {
+
+            initPromise = null;
+
+        }
+
+    })();
+
+    return initPromise;
 
 }
 
@@ -178,6 +204,10 @@ export async function initializeFaceTracking(
 // =========================================
 // PER-FRAME FACE DETECTION (DRIVEN BY MAIN LOOP)
 // =========================================
+// Returns:
+//   - faceData object when a face is detected on a new video frame
+//   - null when no face is detected (or tracker/video is not ready)
+//   - undefined when the video frame hasn't advanced since last check
 
 export function detectFaceFrame(
     videoElement,
@@ -188,7 +218,7 @@ export function detectFaceFrame(
         return null;
     }
 
-    // Ensure video frame is ready and has advanced
+    // Ensure video frame is ready and has valid dimensions
     if (
         videoElement.readyState < 2 ||
         videoElement.videoWidth === 0 ||
@@ -197,6 +227,7 @@ export function detectFaceFrame(
         return null;
     }
 
+    // Skip duplicate inference if camera hasn't produced a new frame yet
     if (videoElement.currentTime === lastVideoTime) {
         return undefined;
     }
@@ -316,6 +347,9 @@ export function isFaceTrackingActive() {
 // =========================================
 
 export function stopFaceTracking() {
+
+    // Invalidate any in-flight initialization
+    initGeneration++;
 
     trackingActive = false;
 
