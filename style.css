@@ -1,4 +1,3 @@
-
 /* =========================================
    LIVING PORTRAIT
    A FACE MADE OF LIGHT
@@ -117,6 +116,7 @@ button {
     height: 7px;
     border-radius: 50%;
     background: #77758b;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
 
@@ -255,6 +255,11 @@ button {
     transform: scaleX(-1);
 
     display: none;
+}
+
+
+#cameraFeed.rear-camera {
+    transform: scaleX(1);
 }
 
 
