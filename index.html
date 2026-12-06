@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Living Portrait | A Face Made of Light</title>
+
+    <meta name="theme-color" content="#050509">
+    <meta name="description" content="An interactive portrait made of light, movement and expression.">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="app">
+
+        <!-- HEADER -->
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-icon">✳</span>
+                <div>
+                    <h1>Living Portrait</h1>
+                    <p>A FACE MADE OF LIGHT</p>
+                </div>
+            </div>
+
+            <div class="status">
+                <span class="status-dot"></span>
+                <span id="statusText">SYSTEM STANDBY</span>
+            </div>
+        </header>
+
+
+        <!-- MAIN EXPERIENCE -->
+        <section class="experience">
+
+            <!-- PARTICLE CANVAS -->
+            <div class="portrait-section">
+
+                <div class="section-heading">
+                    <span>01 / YOUR DIGITAL SELF</span>
+                    <span id="expressionText">WAITING FOR YOU</span>
+                </div>
+
+                <div class="portrait-container">
+
+                    <canvas id="portraitCanvas"></canvas>
+
+                    <div class="canvas-message" id="canvasMessage">
+                        <span class="message-symbol">✧</span>
+                        <h2>Your portrait awaits.</h2>
+                        <p>Start the experience to bring it to life.</p>
+                    </div>
+
+                </div>
+
+                <div class="portrait-footer">
+                    <span>PARTICLE RECONSTRUCTION</span>
+                    <span id="particleCount">0 PARTICLES</span>
+                </div>
+
+            </div>
+
+
+            <!-- CAMERA PANEL -->
+            <aside class="camera-section">
+
+                <div class="section-heading">
+                    <span>02 / LIVE INPUT</span>
+                    <span>CAMERA</span>
+                </div>
+
+                <div class="camera-container">
+
+                    <video
+                        id="cameraFeed"
+                        autoplay
+                        playsinline
+                        muted>
+                    </video>
+
+                    <div class="camera-placeholder" id="cameraPlaceholder">
+                        <span>◎</span>
+                        <p>Camera preview</p>
+                    </div>
+
+                    <div class="camera-label">
+                        LIVE FEED
+                    </div>
+
+                </div>
+
+                <div class="camera-info">
+                    <span>FACE TRACKING</span>
+                    <span id="faceStatus">NOT DETECTED</span>
+                </div>
+
+                <div class="camera-info">
+                    <span>HAND TRACKING</span>
+                    <span id="handStatus">NOT DETECTED</span>
+                </div>
+
+            </aside>
+
+        </section>
+
+
+        <!-- CONTROLS -->
+        <section class="controls">
+
+            <div class="control-heading">
+                <span>EXPERIENCE CONTROLS</span>
+                <span>VERSION 1.0</span>
+            </div>
+
+            <div class="button-group">
+
+                <button id="startButton" class="primary-button">
+                    ✦ Begin Experience
+                </button>
+
+                <button id="stopButton" disabled>
+                    Stop
+                </button>
+
+                <button id="switchCameraButton">
+                    ↻ Switch Camera
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            <span>MADE OF PARTICLES. BROUGHT TO LIFE BY YOU.</span>
+            <span>© LIVING PORTRAIT</span>
+        </footer>
+
+    </main>
+
+
+    <!-- JAVASCRIPT MODULES -->
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
